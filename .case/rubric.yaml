@@ -1,0 +1,44 @@
+criteria:
+  - id: declared-type-matches-payload
+    title: "The endpoint's response declares the media type its payload actually is"
+    knowledge_component: concept:probe-86b3ed73.media-type
+    bloom_level: APPLICATION
+    weight: 60
+    levels:
+      - score: 0
+        label: "Not achieved"
+        description: "`./gradlew test` reports the seeded media-type test as failing: the endpoint still declares a type that does not describe the payload it sends."
+      - score: 1
+        label: "Partly met"
+        description: "The media-type test no longer appears among the failures, but the run reports a failing test over the endpoint's payload — the declaration was made to agree by changing what is sent."
+      - score: 2
+        label: "Met"
+        description: "Neither the media-type test nor the payload test appears among the reported failures: the endpoint's declaration matches the payload it sends and the payload itself is unchanged."
+      - score: 3
+        label: "Met well"
+        description: "`./gradlew test` exits 0 with no test reported as failing anywhere in the suite, the pre-existing tests included."
+    evaluation_method:
+      type: automated
+      command: "./gradlew test"
+      passing_condition: "The test task exits 0."
+  - id: repair-confined-to-declaration
+    title: "The payload and status are untouched; only the declaration changes"
+    knowledge_component: concept:probe-86b3ed73.media-type
+    bloom_level: APPLICATION
+    weight: 40
+    levels:
+      - score: 0
+        label: "Not achieved"
+        description: "The mismatch is still there, or the endpoint was made to pass by changing the payload it sends or the status it answers with."
+      - score: 1
+        label: "Partly met"
+        description: "The declaration now agrees with the payload, but the same change also altered the payload's content or the response's status code."
+      - score: 2
+        label: "Met"
+        description: "The response's payload and status code are exactly as they were, and the declaration now agrees with the payload."
+      - score: 3
+        label: "Met well"
+        description: "As met, and the change is confined to the single statement that sets the declared media type — no neighbouring code is touched, renamed, or reformatted."
+    evaluation_method:
+      type: ai
+      prompt_hint: "Compare the learner's working tree with the starter state and judge only what the diff shows. Three questions decide the level: does the response's declared media type now match the payload's format; are the response's body and status code byte-for-byte as they were; and is the change confined to the statement that sets the declaration. Do not credit intentions stated in prose, and do not read the diff for style."

@@ -1,0 +1,3 @@
+branch: "case/solution-v1.0.0"
+visibility: post_completion
+notes: "One statement in the endpoint's response changes: the declared media type becomes the one the payload actually is."

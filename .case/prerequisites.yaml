@@ -1,0 +1,13 @@
+prerequisites:
+  - knowledge_component: concept:probe-86b3ed73.http-response
+    bloom_level: KNOWLEDGE
+    description: "What an HTTP response carries — a status, a set of headers and a body — and that its parts are decided independently of one another."
+    mandatory: true
+  - knowledge_component: concept:probe-86b3ed73.http-header
+    bloom_level: COMPREHENSION
+    description: "How an HTTP message carries metadata in named header fields, and why a field name's letter case does not change which field it is."
+    mandatory: true
+  - knowledge_component: concept:probe-86b3ed73.json
+    bloom_level: COMPREHENSION
+    description: "That JSON is a text format for structured data — objects, arrays and scalars — with a small set of value kinds and no comments."
+    mandatory: true

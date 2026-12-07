@@ -1,0 +1,5 @@
+deliverables:
+  - type: code_change
+    description: "A change to the service that makes the orders endpoint's declared media type agree with the payload it sends."
+  - type: tests_passing
+    description: "The project's test task passing from a clean run."

@@ -1,0 +1,10 @@
+documents:
+  - file: 01_intro.md
+    title: "A service that answers, but not correctly"
+    format: prose
+  - file: 02_ticket.md
+    title: "ORD-4312 — clients say /orders is not JSON"
+    format: ticket
+  - file: 03_test_run.md
+    title: "The suite as it stands on your first day"
+    format: log_output

@@ -1,0 +1,5 @@
+learning_objectives:
+  - knowledge_component: concept:probe-86b3ed73.media-type
+    bloom_level: APPLICATION
+    description: "Recognise when a response's declared media type does not describe the payload it carries, and make an endpoint's declaration agree with what it actually sends."
+    weight: primary

@@ -1,0 +1,26 @@
+questions:
+  - id: q-what-the-declaration-establishes
+    type: multiple_choice
+    prompt: "A request to /orders answers with status 200 and a body that is a JSON array, under the header Content-Type: text/plain. What has the response established about its payload?"
+    knowledge_components:
+      - concept:probe-86b3ed73.media-type
+    bloom_level: KNOWLEDGE
+    choices:
+      - id: c-payload-is-plain-text
+        text: "That the payload is plain text, because the response says so."
+      - id: c-what-was-declared
+        text: "What the server declared the payload to be — and nothing about whether the bytes match that declaration."
+      - id: c-payload-is-json
+        text: "That the payload is a JSON array, because the body is one."
+      - id: c-format-unset
+        text: "That the payload's format has been left unset."
+    answer: c-what-was-declared
+  - id: q-where-the-declaration-comes-from
+    type: short_answer
+    prompt: "In a service whose handler writes a response's headers and body itself, where does the declared media type come from — and why is nothing in the exchange positioned to catch a declaration that misdescribes the payload?"
+    knowledge_components:
+      - concept:probe-86b3ed73.media-type
+    bloom_level: COMPREHENSION
+    evaluation:
+      method: ai
+      prompt_hint: "Award full credit when the answer states all three of: the declaration is written by the handler as a header value; the payload is written by a separate call; and no part of the tool or the protocol compares the two. Award half when two of the three are present. Award nothing when the answer only restates that the two disagree, or claims that the tool validates the declaration against the body."

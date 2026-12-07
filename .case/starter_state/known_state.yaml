@@ -1,0 +1,8 @@
+# The contract the starter source must realize.
+#
+# Before the source work exists this is a statement of what must be true of the
+# built tree, not an observation of one. The post-source re-generate confirms it
+# against the real tree.
+failing_tests:
+  - "ContentTypeTest.answers with a JSON media type"
+build_status: failing
